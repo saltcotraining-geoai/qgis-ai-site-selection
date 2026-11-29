@@ -1,0 +1,39 @@
+{
+  "arm": "arm3",
+  "run_id": "run_cv2_2",
+  "model": "Claude Opus 5.5",
+  "notes": "prompt v2; incognito; fresh chat",
+  "created_utc": "2026-11-29T02:16:48+00:00",
+  "response_sha256": "de05b36933ae53d7",
+  "validation_errors": [],
+  "validation_warnings": [],
+  "config_diff": {
+    "main_highway_classes": {
+      "reference": [
+        "motorway",
+        "motorway_link",
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link"
+      ],
+      "ai": [
+        "trunk",
+        "trunk_link",
+        "primary"
+      ]
+    }
+  },
+  "assumptions": [
+    "The request names six main highway classes. Only trunk (57), trunk_link (5) and primary (12) exist in roads.highway. motorway, motorway_link and primary_link have no features, so they are left out to follow the rule of using only existing values. Leaving them out does not change the result.",
+    "'Any waterway' is set as river_classes = [], which means every feature in the rivers layer counts. All 6 features are currently waterway = river, so this matches ['river'] and will also include any other waterway types added later.",
+    "The area range is inclusive: 800 <= area <= 1200 m².",
+    "'Within 1000 metres of a school' is inclusive: a building counts if its shortest edge-to-edge distance to any school polygon is 1000 m or less.",
+    "'More than 100 m' from a main highway and 'more than 300 m' from a river are strict: a building is excluded at exactly 100 m or 300 m, measured from the building edge to the nearest line.",
+    "'Touching or overlapping' the urban area maps to urban_relation = 'intersects'. A building that only touches the boundary still passes.",
+    "Schools are taken from the schools layer (4 polygons). The 2 buildings tagged amenity = school in the buildings layer are not used as school sources.",
+    "The analysis CRS is EPSG:32734 (UTM zone 34S, in metres), which all five layers already use, so no reprojection is needed and areas and distances are in metres."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T02:17:00+00:00"
+}

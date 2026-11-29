@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "trunk",
+      "trunk_link",
+      "primary"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "Filtered requested main_highway_classes to only those present in roads.highway (trunk, trunk_link, primary); omitted motorway, motorway_link, and primary_link as they do not exist in the dataset.",
+    "Set river_classes to [] because the prompt specifies 'any waterway' (and all 6 features in rivers.waterway have the value 'river').",
+    "Set urban_relation to 'intersects' because touching or overlapping counts.",
+    "Used EPSG:32734 (WGS 84 / UTM zone 34S, projected in metres) as all input layers use this CRS."
+  ]
+}
+

@@ -1,0 +1,37 @@
+{
+  "arm": "arm3",
+  "run_id": "run_g4_2",
+  "model": "Ollama gemma4:latest",
+  "notes": "local CPU; 23 GB RAM; fresh ollama run",
+  "created_utc": "2026-11-28T18:17:44+00:00",
+  "response_sha256": "e3b0c44298fc1c14",
+  "validation_errors": [
+    "No valid JSON object found in the AI answer (0 characters): the file is EMPTY - the reply was not pasted/saved."
+  ],
+  "validation_warnings": [],
+  "config_diff": {
+    "urban_relation": {
+      "reference": "intersects",
+      "ai": "intersects or within"
+    },
+    "main_highway_classes": {
+      "reference": [
+        "motorway",
+        "motorway_link",
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link"
+      ],
+      "ai": [
+        "trunk",
+        "trunk_link",
+        "primary"
+      ]
+    }
+  },
+  "assumptions": [
+    "The specified list of main highway types (motorway, motorway_link, primary_link) were limited to the highest available classes in the provided schema (trunk, trunk_link, primary).",
+    "The 'river_classes' setting uses an empty list [] to represent 'any waterway' as requested."
+  ]
+}

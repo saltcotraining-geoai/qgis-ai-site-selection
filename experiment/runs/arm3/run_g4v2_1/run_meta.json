@@ -1,0 +1,20 @@
+{
+  "arm": "arm3",
+  "run_id": "run_g4v2_1",
+  "model": "Ollama gemma4:latest",
+  "notes": "prompt v2; local CPU; fresh ollama run",
+  "created_utc": "2026-11-28T18:30:36+00:00",
+  "response_sha256": "a17e9b6d8c44e752",
+  "validation_errors": [],
+  "validation_warnings": [
+    "highway classes not in the roads layer (harmless, match nothing): ['motorway', 'motorway_link', 'primary_link']"
+  ],
+  "config_diff": {},
+  "assumptions": [
+    "The analysis will use the buildings.gpkg / buildings layer as the primary feature set.",
+    "All distance calculations (school, highway, river) are measured from the perimeter/edge of the building footprint.",
+    "The urban relation 'intersects' is used because the request specifies 'touching or overlapping counts'."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T18:30:48+00:00"
+}

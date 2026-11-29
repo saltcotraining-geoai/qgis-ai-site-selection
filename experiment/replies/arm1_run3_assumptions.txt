@@ -1,0 +1,9 @@
+
+Assumptions Made
+
+• Planar CRS measurements: Because all five input layers are already projected in EPSG:32734 (WGS 84 / UTM zone 34S) whose linear unit is metres, Cartesian QgsGeometry.area() and QgsGeometry.distance() calculations directly measure square metres and edge-to-edge metres without needing reprojection prior to filtering.
+• Boundary inclusivity: "Between 800 and 1200 square metres" and "within 1000 metres" are treated as inclusive (800.0 <= area <= 1200.0 and distance <= 1000.0), while "more than 100 metres" and "more than 300 metres" are treated as strict inequalities (distance > 100.0 and distance > 300.0).
+• Urban area containment: "Lies in the mapped urban area (touching or overlapping counts)" corresponds to the intersects spatial predicate (geom.intersects(urban_geom)), which returns True if a building is completely inside, partially overlaps, or shares a boundary point/edge with the urban area polygons.
+• No exclusions on existing building tags: Since the prompt specifies that a building is suitable only if the five stated spatial/size criteria hold and does not exclude existing amenity or building types, all features in buildings.gpkg are evaluated regardless of their current tag values.
+• Waterway filter: All features in rivers.gpkg with a non-null, non-empty waterway attribute are treated as rivers/waterways for the 300 m exclusion zone.
+Would you like to adjust any of the filtering thresholds (such as excluding specific building or amenity tags) or verify the output GeoJSON schema?

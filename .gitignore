@@ -35,3 +35,13 @@ QGIS_AI_Site_Selection_Presentation.pptx
 site_analysis.qgz
 youtube_demo.script.md
 youtube_demo.txt
+
+# Experiment (v3): files the scripts regenerate
+experiment/runs/prompts_filled/
+experiment/runs/arm3/*/all_buildings_evaluated.geojson
+experiment/runs/arm3/*/criteria_matrix.csv
+experiment/runs/arm3/*/analysis_data/
+experiment/runs/arm3/*/analysis_zones/
+experiment/runs/arm3/*/phase2_site_selection.html
+experiment/runs/arm3/*/suitable_sites*.geojson
+experiment/**/__pycache__/

@@ -1,0 +1,25 @@
+{
+  "arm": "arm3",
+  "run_id": "run3",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito",
+  "created_utc": "2026-11-13T03:00:41+00:00",
+  "response_sha256": "905f373f23666466",
+  "validation_errors": [],
+  "validation_warnings": [
+    "highway classes not in the roads layer (harmless, match nothing): ['motorway', 'motorway_link', 'primary_link']"
+  ],
+  "config_diff": {},
+  "assumptions": [
+    "Footprint area is measured using the building polygon geometry in square metres.",
+    "Distance thresholds are measured from the nearest edge of each building footprint to the nearest edge of the relevant school, highway or waterway geometry.",
+    "School proximity uses all features in the schools layer; schools are not further filtered because all four have amenity=school.",
+    "Highway exclusion applies only to the six explicitly specified OSM highway classes.",
+    "River exclusion applies to every feature in the rivers layer, regardless of waterway classification; an empty river_classes array means all waterways.",
+    "Urban inclusion uses intersects so buildings touching or overlapping an urban polygon qualify.",
+    "EPSG:32734 is retained because all supplied layers already use this projected CRS, with metre units.",
+    "All five suitability conditions must be satisfied simultaneously."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-13T03:00:57+00:00"
+}

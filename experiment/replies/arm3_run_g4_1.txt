@@ -1,0 +1,34 @@
+```json
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "motorway",
+      "motorway_link",
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects or within"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "Distance measurements (school, highway, river) are measured from the edge of the building footprint.",
+    "The definition of 'main highway' uses the standard OSM hierarchy classes listed, despite potential limitations in the provided sample attribute values.",
+    "The engine correctly handles the relationship required for the urban area filter (touching or overlapping)."
+  ]
+}
+```
+

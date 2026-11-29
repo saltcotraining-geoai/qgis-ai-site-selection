@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "trunk",
+      "trunk_link",
+      "primary"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "Filtered main_highway_classes to only those present in roads.highway (trunk, trunk_link, primary), omitting motorway, motorway_link, and primary_link as they do not appear in the dataset.",
+    "Set river_classes to [] because the request specifies 'any waterway' (and all 6 features in rivers.gpkg have waterway = 'river').",
+    "Mapped 'touching or overlapping counts' for the urban area to 'intersects'.",
+    "Used EPSG:32734 as analysis_crs since all input layers are already in this projected metric CRS.",
+    "All existing building footprints in buildings.gpkg are evaluated without filtering by current building or amenity tags, as no tag restrictions were requested."
+  ]
+}
+

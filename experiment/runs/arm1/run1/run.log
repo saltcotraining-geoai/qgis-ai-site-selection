@@ -1,0 +1,8 @@
+Application path not initialized
+Step 0 - Loaded buildings: 4708
+Step 1 - Area between 800 and 1200 sqm: 27 buildings remaining
+Step 2 - Within 1000 m of a school: 21 buildings remaining
+Step 3 - More than 100 m from main highway: 20 buildings remaining
+Step 4 - More than 300 m from a river/waterway: 9 buildings remaining
+Step 5 - Intersects (inside/touching/overlapping) mapped urban area: 9 buildings remaining
+Exported 9 suitable buildings to experiment/runs/arm1/run1/arm1_result.geojson

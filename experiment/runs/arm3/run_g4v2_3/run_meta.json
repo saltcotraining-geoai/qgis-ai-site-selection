@@ -1,0 +1,34 @@
+{
+  "arm": "arm3",
+  "run_id": "run_g4v2_3",
+  "model": "Ollama gemma4:latest",
+  "notes": "prompt v2; local CPU; fresh ollama run",
+  "created_utc": "2026-11-28T18:41:14+00:00",
+  "response_sha256": "691fb9807f4d9499",
+  "validation_errors": [],
+  "validation_warnings": [],
+  "config_diff": {
+    "main_highway_classes": {
+      "reference": [
+        "motorway",
+        "motorway_link",
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link"
+      ],
+      "ai": [
+        "trunk",
+        "trunk_link",
+        "primary"
+      ]
+    }
+  },
+  "assumptions": [
+    "The specified 'main highway' classes (motorway, motorway_link, trunk, trunk_link, primary, primary_link) were restricted to the actual highway values found in the data table for 'roads.gpkg', specifically 'trunk', 'trunk_link', and 'primary'.",
+    "The phrase 'more than X metres from Y' translates directly to the exclusion distance setting in the engine.",
+    "The term 'any waterway' was interpreted to mean that all available values in the 'waterway' attribute of the 'rivers' layer must be considered, requiring an empty array for the 'river_classes' setting."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T18:41:24+00:00"
+}

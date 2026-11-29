@@ -1,0 +1,181 @@
+{
+  "paths": {
+    "dataset_dir": "prepared",
+    "analysis_dir": "analysis_data",
+    "zones_dir": "analysis_zones",
+    "web_assets_dir": "web_assets",
+    "satellite_image": "dataset/satellite_image.tif",
+    "prepared_dir": "prepared"
+  },
+  "study_area": {
+    "enabled": false,
+    "source": "extent",
+    "extent_layer": "buildings",
+    "urban_filter": "",
+    "file": "dataset/study_area.gpkg",
+    "aoi_buffer_m": 0,
+    "reference_buffer_m": 1600,
+    "candidate_layer": "buildings",
+    "candidate_relation": "intersects"
+  },
+  "layers": {
+    "buildings": "buildings",
+    "schools": "schools",
+    "roads": "roads",
+    "rivers": "rivers",
+    "urban": "urban",
+    "water": "water",
+    "restaurants": "restaurants"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway",
+    "building_levels": "building:levels",
+    "id_candidates": [
+      "osm_id",
+      "full_id",
+      "fid"
+    ]
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734",
+    "buffer_segments": 36,
+    "verbose_processing": false
+  },
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "motorway",
+      "motorway_link",
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "population": {
+    "sqm_per_person": 30,
+    "default_levels": 1
+  },
+  "performance": {
+    "simplify_analysis": {
+      "enabled": true,
+      "tolerance_m": 1.0,
+      "layers": [
+        "roads",
+        "rivers",
+        "urban"
+      ]
+    },
+    "simplify_web": {
+      "enabled": true,
+      "tolerance_m": 2.0,
+      "exclude": [
+        "buildings"
+      ]
+    },
+    "geojson_precision": 6
+  },
+  "scoring": {
+    "school": {
+      "weight": 0.5,
+      "zero_at_m": 1000,
+      "one_at_m": 0
+    },
+    "highway": {
+      "weight": 0.25,
+      "zero_at_m": 100,
+      "one_at_m": 500
+    },
+    "river": {
+      "weight": 0.25,
+      "zero_at_m": 300,
+      "one_at_m": 1000
+    }
+  },
+  "mce": {
+    "constraints": {
+      "area": {
+        "enabled": true,
+        "min_sqm": 800,
+        "max_sqm": 1200
+      },
+      "urban": {
+        "enabled": true,
+        "relation": "intersects"
+      },
+      "river_setback": {
+        "enabled": true,
+        "distance_m": 100
+      },
+      "highway_setback": {
+        "enabled": true,
+        "distance_m": 25
+      },
+      "water_setback": {
+        "enabled": false,
+        "distance_m": 50
+      }
+    },
+    "factors": {
+      "school": {
+        "zero_at_m": 1500,
+        "one_at_m": 0
+      },
+      "highway": {
+        "zero_at_m": 25,
+        "one_at_m": 500
+      },
+      "river": {
+        "zero_at_m": 100,
+        "one_at_m": 1000
+      },
+      "restaurant": {
+        "enabled": false,
+        "zero_at_m": 1500,
+        "one_at_m": 0
+      }
+    },
+    "weights": {
+      "method": "ahp",
+      "ahp_pairwise": {
+        "school/highway": 3,
+        "school/river": 3,
+        "highway/river": 1,
+        "school/restaurant": 5,
+        "highway/restaurant": 2,
+        "river/restaurant": 2
+      },
+      "direct": {
+        "school": 0.5,
+        "highway": 0.25,
+        "river": 0.25,
+        "restaurant": 0.1
+      }
+    },
+    "selection": {
+      "method": "match_boolean",
+      "top_n": 10,
+      "min_score": 0.6
+    },
+    "sensitivity": {
+      "enabled": true,
+      "weight_change": 0.2
+    }
+  },
+  "web": {
+    "basemaps": [
+      "osm",
+      "esri_imagery"
+    ],
+    "satellite_max_px": 2048,
+    "satellite_opacity": 0.65,
+    "zoom_start": 15
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "selected": [
+    {
+      "osm_id": "195567551",
+      "area_sqm": 980,
+      "dist_school_m": 250,
+      "dist_highway_m": 155,
+      "dist_river_m": 405,
+      "reason": "Area ~980 sqm (87m x 11.3m), ~250m from Swellendam Primary School, ~155m NW of N2 trunk highway, ~405m SE of Koornlands River, and lies directly inside the urban area polygon."
+    },
+    {
+      "osm_id": "195567793",
+      "area_sqm": 1150,
+      "dist_school_m": 205,
+      "dist_highway_m": 270,
+      "dist_river_m": 325,
+      "reason": "Area ~1150 sqm (~40m x 29m), ~205m from Swellendam Primary School, ~270m NW of N2 trunk highway, ~325m SE of Koornlands River, and overlaps the urban area polygon."
+    },
+    {
+      "osm_id": "195567920",
+      "area_sqm": 1030,
+      "dist_school_m": 440,
+      "dist_highway_m": 345,
+      "dist_river_m": 320,
+      "reason": "Area ~1030 sqm (~67m x 15.5m), ~440m from Olyfkrans College, ~345m NW of N2 trunk highway, ~320m SE of Koornlands River, and lies directly inside the urban area polygon."
+    },
+    {
+      "osm_id": "201083998",
+      "area_sqm": 1080,
+      "dist_school_m": 80,
+      "dist_highway_m": 1050,
+      "dist_river_m": 1350,
+      "reason": "L-shaped building ~1080 sqm, ~80m NW of Bontebok Primary School, >1000m from any main highway or river, and lies inside the urban area polygon."
+    },
+    {
+      "osm_id": "204667822",
+      "area_sqm": 920,
+      "dist_school_m": 0,
+      "dist_highway_m": 1180,
+      "dist_river_m": 1480,
+      "reason": "Rectangular building ~920 sqm (~86m x 10.7m), directly inside/adjacent to Bontebok Primary School grounds, >1100m from highways/rivers, and inside the urban area polygon."
+    },
+    {
+      "osm_id": "206278785",
+      "area_sqm": 1060,
+      "dist_school_m": 280,
+      "dist_highway_m": 240,
+      "dist_river_m": 320,
+      "reason": "T-shaped building ~1060 sqm, ~280m from Swellendam Primary School, ~240m NW of N2 trunk highway, ~320m SE of Koornlands River, and lies inside the urban area polygon."
+    },
+    {
+      "osm_id": "208063323",
+      "area_sqm": 950,
+      "dist_school_m": 115,
+      "dist_highway_m": 130,
+      "dist_river_m": 395,
+      "reason": "Elongated building ~950 sqm, ~115m SE of Swellendam Primary School, ~130m NW of N2 trunk highway, ~395m SE of Koornlands River, and lies inside the urban area polygon."
+    }
+  ],
+  "method_notes": "At latitude -34.03 degrees, local equirectangular conversion factors were derived using 1 degree latitude = 110,922 m and 1 degree longitude = 111,319 * cos(-34.03 deg) = 92,265 m. Each of the 40 candidate footprints in buildings_candidates.geojson (source 7) was evaluated against all 5 criteria: (1) polygon area via coordinate shoelace/dimension approximation to verify 800-1200 sqm; (2) minimum edge-to-edge Euclidean distance to the 4 school polygons in schools.geojson (source 3); (3) minimum distance to all 67 trunk/trunk_link/primary segments in roads.geojson (source 4); (4) minimum distance to all 5 river polylines in rivers.geojson (source 5), notably eliminating central-town candidates within 300m of Koornlands River (osm_id 47884047) and southern/eastern candidates near Keurbooms River or outside urban polygons; and (5) point-in-polygon/overlap verification against the MultiPolygon urban boundary in urban.geojson (source 2).",
+  "confidence": "medium, because manual coordinate geometry estimation without code or GIS software introduces slight rounding uncertainty (~15-30 m on distances and ~50-80 sqm on complex polygon areas), particularly for candidates near the 800/1200 sqm area bounds or the 300 m Koornlands River buffer."
+}
+

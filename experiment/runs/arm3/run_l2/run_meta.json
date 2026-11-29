@@ -1,0 +1,27 @@
+{
+  "arm": "arm3",
+  "run_id": "run_l2",
+  "model": "Ollama qwen2.5-coder:3b",
+  "notes": "local; fresh ollama run; default settings",
+  "created_utc": "2026-11-28T03:53:45+00:00",
+  "response_sha256": "33bfa64aaf835c76",
+  "validation_errors": [
+    "urban_relation must be 'intersects' or 'within' (got 'intersects or within')"
+  ],
+  "validation_warnings": [
+    "highway classes not in the roads layer (harmless, match nothing): ['motorway', 'motorway_link', 'primary_link']"
+  ],
+  "config_diff": {
+    "river_classes": {
+      "reference": [],
+      "ai": [
+        "river"
+      ]
+    },
+    "urban_relation": {
+      "reference": "intersects",
+      "ai": "intersects or within"
+    }
+  },
+  "assumptions": []
+}

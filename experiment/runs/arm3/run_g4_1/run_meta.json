@@ -1,0 +1,25 @@
+{
+  "arm": "arm3",
+  "run_id": "run_g4_1",
+  "model": "Ollama gemma4:latest",
+  "notes": "local CPU; 23 GB RAM; fresh ollama run",
+  "created_utc": "2026-11-28T18:17:43+00:00",
+  "response_sha256": "8e2183f5d66f1dde",
+  "validation_errors": [
+    "urban_relation must be 'intersects' or 'within' (got 'intersects or within')"
+  ],
+  "validation_warnings": [
+    "highway classes not in the roads layer (harmless, match nothing): ['motorway', 'motorway_link', 'primary_link']"
+  ],
+  "config_diff": {
+    "urban_relation": {
+      "reference": "intersects",
+      "ai": "intersects or within"
+    }
+  },
+  "assumptions": [
+    "Distance measurements (school, highway, river) are measured from the edge of the building footprint.",
+    "The definition of 'main highway' uses the standard OSM hierarchy classes listed, despite potential limitations in the provided sample attribute values.",
+    "The engine correctly handles the relationship required for the urban area filter (touching or overlapping)."
+  ]
+}

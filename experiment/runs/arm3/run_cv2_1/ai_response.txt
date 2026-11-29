@@ -1,0 +1,31 @@
+```json
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": ["trunk", "trunk_link", "primary"],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "The request lists six main highway classes, but only trunk (57), trunk_link (5) and primary (12) exist in roads.highway. motorway, motorway_link and primary_link have no features in this layer, so they were left out to follow the rule of using only values that exist. Leaving them out does not change which roads are excluded.",
+    "The request says any waterway counts as a river, so river_classes is [] (every waterway). The only value in rivers.waterway is river (6 features), so the result would be the same as ['river'].",
+    "The request says 'touching or overlapping counts', which matches 'intersects' rather than 'within'.",
+    "All five layers are already in EPSG:32734 (WGS 84 / UTM zone 34S, in metres), so that CRS is used for the analysis. This keeps areas and distances in square metres and metres, not degrees, with no reprojection needed.",
+    "The area range 800–1200 m² is treated as inclusive at both ends.",
+    "'Within 1000 m of a school' is treated as distance <= 1000 m. 'More than 100 m' and 'more than 300 m' are treated as strictly greater (> 100 m from main highways, > 300 m from rivers).",
+    "School distance is measured to the school polygons in schools.gpkg (4 features). The 2 buildings tagged amenity=school in buildings.gpkg are not used as extra schools.",
+    "All distances are measured from the edge of the building footprint polygon, not its centroid, as the request asks."
+  ]
+}
+```

@@ -1,0 +1,8 @@
+Assumptions Made
+
+• Planar Metric Calculations (EPSG:32734): Because all input layers are stored in EPSG:32734 (WGS 84 / UTM Zone 34S, whose native units are metres), QgsGeometry.area() and QgsGeometry.distance() are computed directly in EPSG:32734 before reprojecting the final polygons to EPSG:4326 for GeoJSON output.
+• Inclusive vs. Strict Bounds: Criterion 1 (between 800 and 1200 square metres) and Criterion 2 (within 1000 metres) are treated as inclusive (800.0 <= area <= 1200.0 and distance <= 1000.0), while Criteria 3 and 4 (more than 100 metres and more than 300 metres) use strict inequalities (distance > 100.0 and distance > 300.0).
+• Spatial Predicate for Urban Area: QgsGeometry.intersects() is used for Criterion 5 because in OGC/GEOS topology intersects evaluates to True whenever two geometries share at least one point (covering contained, overlapping, and boundary-touching footprints).
+• Geometry Validity & MultiPolygon Output: native:fixgeometries is run in memory on all inputs to prevent GEOS topology exceptions during unary unions and distance checks, and output geometries are promoted to MultiPolygon to preserve schema consistency across single-part and multi-part footprints.
+• Standard Linux QGIS Installation Path: QGIS_PREFIX_PATH defaults to /usr (standard for Debian/Ubuntu/QGIS repo packages on Linux), while still respecting QGIS_PREFIX_PATH if set in your environment.
+Would you like me to adjust the script to export additional attributes (such as name, building, or the calculated dist_school_m, dist_highway_m, and dist_river_m values) into the output GeoJSON?

@@ -1,0 +1,9 @@
+{
+  "arm": "arm2",
+  "run_id": "run2",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; packet 700-1300, urban margin 50 m; AI ignored the no-code instruction and returned a PyQGIS script, no selection",
+  "created_utc": "2026-11-14T13:38:49+00:00",
+  "response_sha256": "096a03da7244d15b",
+  "parse_error": "No valid JSON object found in the AI answer (7,731 characters): the JSON is malformed:\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {buildings_layer.featureCount()}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {writer.errorMessage()}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(after_highway)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(after_school)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(after_river)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(candidates)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(selected)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {len(selected)}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {output_path}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {gpkg_path}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {name}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {name}\n    line 1, column 2: Expecting property name enclosed in double quotes\n      >>> {uri}\n  If this is how the AI wrote it (comments, trailing commas, smart quotes), that is a valid\n  finding: record it. If it is a copy/paste slip, copy the reply again."
+}

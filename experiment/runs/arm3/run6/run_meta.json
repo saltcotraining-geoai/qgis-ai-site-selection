@@ -1,0 +1,35 @@
+{
+  "arm": "arm3",
+  "run_id": "run6",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; verified fresh chat 27 Nov",
+  "created_utc": "2026-11-28T02:55:16+00:00",
+  "response_sha256": "d4af2ed2c6888209",
+  "validation_errors": [],
+  "validation_warnings": [],
+  "config_diff": {
+    "main_highway_classes": {
+      "reference": [
+        "motorway",
+        "motorway_link",
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link"
+      ],
+      "ai": [
+        "trunk",
+        "trunk_link",
+        "primary"
+      ]
+    }
+  },
+  "assumptions": [
+    "Filtered requested main_highway_classes to only those present in roads.highway (trunk, trunk_link, primary); omitted motorway, motorway_link, and primary_link as they do not exist in the dataset.",
+    "Set river_classes to [] because the prompt specifies 'any waterway' (and all 6 features in rivers.waterway have the value 'river').",
+    "Set urban_relation to 'intersects' because touching or overlapping counts.",
+    "Used EPSG:32734 (WGS 84 / UTM zone 34S, projected in metres) as all input layers use this CRS."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T02:55:27+00:00"
+}

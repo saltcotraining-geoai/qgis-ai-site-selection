@@ -1,0 +1,71 @@
+{
+  "selected": [
+    {
+      "osm_id": "194655560",
+      "area_sqm": 980,
+      "dist_school_m": 450,
+      "dist_highway_m": 880,
+      "dist_river_m": 460,
+      "reason": "Lies inside the central Swellendam urban block (~980 sqm), ~450m from Swellendam High/Primary Schools, well over 300m west of Koornlands River, and ~880m north of the N2 trunk highway."
+    },
+    {
+      "osm_id": "194741453",
+      "area_sqm": 830,
+      "dist_school_m": 310,
+      "dist_highway_m": 610,
+      "dist_river_m": 430,
+      "reason": "Retail building inside the central urban polygon (~830 sqm), ~310m from Swellendam Primary School, ~430m west of Koornlands River, and ~610m north of the N2 trunk highway."
+    },
+    {
+      "osm_id": "207186712",
+      "area_sqm": 880,
+      "dist_school_m": 380,
+      "dist_highway_m": 840,
+      "dist_river_m": 320,
+      "reason": "Commercial building touching/inside the central urban polygon (~880 sqm), ~380m north of Swellendam Primary School, just over 300m west of Koornlands River, and ~840m north of the N2 trunk highway."
+    },
+    {
+      "osm_id": "207293911",
+      "area_sqm": 960,
+      "dist_school_m": 340,
+      "dist_highway_m": 710,
+      "dist_river_m": 430,
+      "reason": "Inside the central Swellendam urban polygon (~960 sqm), ~340m northwest of Swellendam Primary School, ~430m west of Koornlands River, and ~710m north of the N2 trunk highway."
+    },
+    {
+      "osm_id": "195567793",
+      "area_sqm": 920,
+      "dist_school_m": 250,
+      "dist_highway_m": 210,
+      "dist_river_m": 350,
+      "reason": "Lies within the southern urban polygon (~920 sqm), ~250m southwest of Swellendam Primary School, ~210m northwest of the N2 trunk highway, and ~350m east of Koornlands River."
+    },
+    {
+      "osm_id": "206278785",
+      "area_sqm": 860,
+      "dist_school_m": 350,
+      "dist_highway_m": 160,
+      "dist_river_m": 340,
+      "reason": "Lies inside the southern urban block (~860 sqm), ~350m southwest of Swellendam Primary School, ~160m north of the N2 trunk highway, and ~340m east of Koornlands River."
+    },
+    {
+      "osm_id": "197353779",
+      "area_sqm": 850,
+      "dist_school_m": 110,
+      "dist_highway_m": 920,
+      "dist_river_m": 1200,
+      "reason": "Inside the Railton/Bontebok urban polygon (~850 sqm), ~110m west of Bontebok Primary School, ~920m southeast of the N2 trunk highway, and ~1.2km from Koornlands River."
+    },
+    {
+      "osm_id": "204667822",
+      "area_sqm": 1120,
+      "dist_school_m": 10,
+      "dist_highway_m": 1100,
+      "dist_river_m": 1400,
+      "reason": "Elongated building inside/adjacent to Bontebok Primary School within the southern urban polygon (~1120 sqm), ~1.1km southeast of the N2 trunk highway and ~1.4km from Koornlands River."
+    }
+  ],
+  "method_notes": "Converted WGS84 coordinate differences at latitude -34.02° using local scale factors (1° latitude ≈ 110,920 m; 1° longitude ≈ 92,380 m, since cos(-34.02°) ≈ 0.8288). Estimated polygon areas using bounding box dimensions and vertex offsets (shoelace approximation) to filter for 800–1200 sqm, verified point-in-polygon/touching against the MultiPolygon geometries in urban.geojson, and calculated Euclidean edge-to-edge distances in metres to the nearest school polygon, trunk/primary road segment, and river polyline.",
+  "confidence": "medium, because manual coordinate projection and visual/geometric estimation from raw GeoJSON vertices without GIS software introduces ~5–10% variance on boundary area thresholds (near 800 or 1200 sqm) and ~15–30 m variance on edge-to-edge distances (notably 207186712 near the 300 m Koornlands River buffer)."
+}
+

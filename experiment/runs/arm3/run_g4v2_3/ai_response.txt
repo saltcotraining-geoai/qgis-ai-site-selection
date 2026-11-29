@@ -1,0 +1,31 @@
+```json
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "trunk",
+      "trunk_link",
+      "primary"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "The specified 'main highway' classes (motorway, motorway_link, trunk, trunk_link, primary, primary_link) were restricted to the actual highway values found in the data table for 'roads.gpkg', specifically 'trunk', 'trunk_link', and 'primary'.",
+    "The phrase 'more than X metres from Y' translates directly to the exclusion distance setting in the engine.",
+    "The term 'any waterway' was interpreted to mean that all available values in the 'waterway' attribute of the 'rivers' layer must be considered, requiring an empty array for the 'river_classes' setting."
+  ]
+}
+```
+

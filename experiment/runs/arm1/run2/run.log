@@ -1,0 +1,16 @@
+Application path not initialized
+Step 0: Loading input layers...
+  Initial buildings count: 4708
+Step 1: Filtering buildings with footprint area between 800 and 1200 m²...
+  Buildings remaining after Step 1 (area 800–1200 m²): 27
+Step 2: Filtering buildings within 1000 m of a school...
+  Buildings remaining after Step 2 (<= 1000 m from school): 21
+Step 3: Filtering buildings more than 100 m from a main highway...
+Traceback (most recent call last):
+  File "experiment/runs/arm1/run2/ai_script.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "experiment/runs/arm1/run2/ai_script.py", line 146, in main
+    step3 = res3["NON_MATCHING"]
+            ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'NON_MATCHING'
