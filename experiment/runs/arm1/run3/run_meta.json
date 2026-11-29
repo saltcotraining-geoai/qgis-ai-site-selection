@@ -1,0 +1,35 @@
+{
+  "arm": "arm1",
+  "run_id": "run3",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; no attachments",
+  "created_utc": "2026-11-14T04:40:52+00:00",
+  "script_sha256": "096a03da7244d15b",
+  "audit": {
+    "reprojects": true,
+    "epsg_codes": [
+      "32734",
+      "4326"
+    ],
+    "metric_crs_used": true,
+    "area_method": "area($geometry) / geometry().area() (planar)",
+    "uses_buffer": false,
+    "uses_distance": true,
+    "predicates": [],
+    "fixes_geometries": true,
+    "highway_classes": [
+      "motorway",
+      "motorway_link",
+      "primary",
+      "primary_link",
+      "trunk",
+      "trunk_link"
+    ],
+    "risky": [],
+    "warnings": []
+  },
+  "exit_code": -11,
+  "seconds": 4.4,
+  "produced_result": true,
+  "finished_utc": "2026-11-14T04:41:00+00:00"
+}

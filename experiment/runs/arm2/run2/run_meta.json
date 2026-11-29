@@ -1,0 +1,13 @@
+{
+  "arm": "arm2",
+  "run_id": "run2",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; packet 700-1300; fresh re-run after paste mix-up",
+  "created_utc": "2026-11-28T02:25:38+00:00",
+  "response_sha256": "8e7b4f47d5a11fa5",
+  "selected_by_ai": 8,
+  "matched": 8,
+  "unknown_ids": [],
+  "method_notes": "Converted WGS84 coordinate differences at latitude -34.02° using local scale factors (1° latitude ≈ 110,920 m; 1° longitude ≈ 92,380 m, since cos(-34.02°) ≈ 0.8288). Estimated polygon areas using bounding box dimensions and vertex offsets (shoelace approximation) to filter for 800–1200 sqm, verified point-in-polygon/touching against the MultiPolygon geometries in urban.geojson, and calculated Euclidean edge-to-edge distances in metres to the nearest school polygon, trunk/primary road segment, and river polyline.",
+  "confidence": "medium, because manual coordinate projection and visual/geometric estimation from raw GeoJSON vertices without GIS software introduces ~5–10% variance on boundary area thresholds (near 800 or 1200 sqm) and ~15–30 m variance on edge-to-edge distances (notably 207186712 near the 300 m Koornlands River buffer)."
+}

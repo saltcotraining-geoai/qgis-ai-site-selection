@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.0.0 (28 Nov 2026): Can AI do the GIS?
+
+- **New: `experiment/`.** The same analysis done three ways with AI, each run scored against the Phase 2 criteria matrix: AI writes PyQGIS (`run_arm1.py`, with a code audit), AI estimates from coordinates (`prepare_arm2_packet.py`, `ingest_arm2.py`), and AI writes the engine settings (`run_arm3.py`, with a validator). `evaluate.py` writes `experiment_report.md`, `experiment_sites.csv` and `experiment_summary.json`.
+- **Results included:** 26 AI runs (Claude Opus 5.5; gemma4, qwen2.5-coder 3B and qwen3.5 4B through Ollama), every reply unedited, plus the runs set aside and why (`experiment/excluded_runs/`).
+- **Prompt v2 for approach 3:** the settings template no longer shows `"intersects or within"` as a value, and states that `urban_relation` is one word. v1 and v2 prompts are both kept.
+- **Includes v2.0.1:** `whatif.py` and its README sections.
+- **Unchanged:** the analysis itself; the Boolean result is still 9 sites and the MCE result is unchanged.
+
+## v2.0.1 (16 Nov 2026): what-if preview
+
+- **New: `whatif.py`.** Edit a number in `config.json` and see in seconds, without QGIS, how the result would change: the Boolean cascade, the MCE constraints, weights, CR and stability, and **which buildings are added or dropped, and why**, compared with your last run. It re-applies the rules to the distances Phase 2 measured (`criteria_matrix.csv`), and sends changes that need new measurements to a full run.
+- **README:** *What-if preview* and *Use it for your own town*.
+- **Unchanged:** the analysis itself; v2.0.0 results are identical.
+
 ## v2.0.0 (16 Nov 2026): Multi-Criteria Evaluation
 
 - **New:** `phase2b_mce.py` and `mce_core.py`, plus an `mce` section in `config.json`. Same data and the same prepared layers as the Boolean screening; only the decision rule differs.

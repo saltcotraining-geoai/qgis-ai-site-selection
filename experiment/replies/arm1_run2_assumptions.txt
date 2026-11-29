@@ -1,0 +1,11 @@
+Assumptions Made
+
+• Planar Metric Calculations (EPSG:32734): All five input layers are in EPSG:32734 (WGS 84 / UTM zone 34S), whose units are metres. Area ($area in native:fieldcalculator without an ellipsoid set on QgsProject) and edge-to-edge distances (native:extractwithindistance) are computed directly in planar UTM metres before reprojecting to EPSG:4326 at the final export step.
+• Inclusive vs. Exclusive Boundary Thresholds:
+	• "Between 800 and 1200 square metres" is treated as inclusive (800 <= area_sqm <= 1200).
+	• "Within 1000 metres of a school" uses native:extractwithindistance (distance <= 1000).
+	• "More than 100 metres from a main highway" and "more than 300 metres from a river" use the NON_MATCHING output of native:extractwithindistance at 100 m and 300 m respectively, which strictly enforces distance > 100 and distance > 300 from polygon edge to line edge.
+• Existing Building Types & Amenities: All features in buildings.gpkg are evaluated regardless of their current building or amenity tag (e.g., building=yes, retail, shed, etc.), since the task specifies evaluating existing building footprints solely against the five geometric/spatial criteria.
+• Urban Area Predicate: "Lies in the mapped urban area (touching or overlapping counts)" maps directly to the intersects spatial predicate (PREDICATE=[0] in native:extractbylocation), which includes buildings completely inside, partially overlapping, or touching the boundary of urban polygons.
+• Output Schema: Only the requested attributes (osm_id and area_sqm) are written to the output EPSG:4326 GeoJSON file, preserving polygon/multipolygon geometries.
+If you'd like to refine the script—for instance, by excluding specific building types (like greenhouse, shed, or toilets) or writing intermediate layers for visual QA in QGIS Desktop—let me know and I can update it!

@@ -1,0 +1,33 @@
+```json
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "motorway",
+      "motorway_link",
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "The analysis should use the geometry from the 'buildings' layer as the source for all distance measurements (measured from the edge of the footprint).",
+    "The term 'any waterway' for rivers translates to considering all geometries in the 'rivers' layer, regardless of their specific 'waterway' attribute value."
+  ]
+}
+```
+

@@ -1,0 +1,56 @@
+{
+  "generated_utc": "2026-11-13T13:24:34+00:00",
+  "scope_area_sqm": [
+    700.0,
+    1300.0
+  ],
+  "clip_m": 1500.0,
+  "clip_extent_lonlat": [
+    20.405933852093924,
+    20.561055147906078,
+    -34.070012667624866,
+    -34.00060533237514
+  ],
+  "reference_tolerance_m": 5.0,
+  "reference_precision_decimals": 5,
+  "class_filter": "on",
+  "urban_margin_m": 50.0,
+  "main_highway_classes": [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+    "primary",
+    "primary_link"
+  ],
+  "river_classes": "all",
+  "buildings_total": 4708,
+  "buildings_in_scope": 40,
+  "files": {
+    "buildings_candidates.geojson": {
+      "features": 40,
+      "characters": 16912,
+      "approx_tokens": 4228
+    },
+    "schools.geojson": {
+      "features": 4,
+      "characters": 1206,
+      "approx_tokens": 301
+    },
+    "roads.geojson": {
+      "features": 67,
+      "characters": 12995,
+      "approx_tokens": 3248
+    },
+    "rivers.geojson": {
+      "features": 5,
+      "characters": 5876,
+      "approx_tokens": 1469
+    },
+    "urban.geojson": {
+      "features": 1,
+      "characters": 34706,
+      "approx_tokens": 8676
+    }
+  }
+}

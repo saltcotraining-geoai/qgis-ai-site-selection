@@ -1,0 +1,36 @@
+{
+  "arm": "arm3",
+  "run_id": "run4",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; verified fresh chat 27 Nov",
+  "created_utc": "2026-11-28T02:51:49+00:00",
+  "response_sha256": "024f6a1a5660836b",
+  "validation_errors": [],
+  "validation_warnings": [],
+  "config_diff": {
+    "main_highway_classes": {
+      "reference": [
+        "motorway",
+        "motorway_link",
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link"
+      ],
+      "ai": [
+        "trunk",
+        "trunk_link",
+        "primary"
+      ]
+    }
+  },
+  "assumptions": [
+    "Filtered main_highway_classes to only those present in roads.highway (trunk, trunk_link, primary), omitting motorway, motorway_link, and primary_link as they do not appear in the dataset.",
+    "Set river_classes to [] because the request specifies 'any waterway' (and all 6 features in rivers.gpkg have waterway = 'river').",
+    "Mapped 'touching or overlapping counts' for the urban area to 'intersects'.",
+    "Used EPSG:32734 as analysis_crs since all input layers are already in this projected metric CRS.",
+    "All existing building footprints in buildings.gpkg are evaluated without filtering by current building or amenity tags, as no tag restrictions were requested."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T02:52:00+00:00"
+}

@@ -1,0 +1,23 @@
+```json
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": ["motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"],
+    "river_exclusion_m": 300,
+    "river_classes": ["river"],
+    "urban_relation": "intersects or within"
+  },
+  "analysis": {
+    "analysis_crs": "auto"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": ["main highway classes: motorway, motorway_link, trunk, trunk_link, primary, primary_link; river classes: river"]
+}
+```
+

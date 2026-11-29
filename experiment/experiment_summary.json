@@ -1,0 +1,1001 @@
+{
+  "generated_utc": "2026-11-29T02:22:24+00:00",
+  "truth_count": 9,
+  "rows": [
+    {
+      "label": "Boolean (Phase 2)",
+      "arm": "reference",
+      "run_id": "-",
+      "model": "",
+      "notes": "",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "MCE (Phase 2b)",
+      "arm": "reference",
+      "run_id": "-",
+      "model": "",
+      "notes": "",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 6,
+      "precision": 0.667,
+      "recall": 0.667,
+      "f1": 0.667,
+      "jaccard": 0.5,
+      "missed": [
+        "190726002",
+        "195204798",
+        "197350933"
+      ],
+      "extra": [
+        "194655366",
+        "195565002",
+        "207186712"
+      ],
+      "mce_overlap": 9,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 3,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [
+          "194655366",
+          "195565002",
+          "207186712"
+        ],
+        "urban": []
+      },
+      "ids": [
+        "194655366",
+        "194740312",
+        "194902376",
+        "195565002",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207186712",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm1 / run1",
+      "arm": "arm1",
+      "run_id": "run1",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; no attachments",
+      "status": "ok",
+      "id_field": "osm_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm1 / run2",
+      "arm": "arm1",
+      "run_id": "run2",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; no attachments; re-recorded after a run-ID mix-up",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm1 / run2b",
+      "arm": "arm1",
+      "run_id": "run2b",
+      "model": "Claude Opus 5.5",
+      "notes": "run2 retry after 1 error message; AI changed method",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm1 / run2c",
+      "arm": "arm1",
+      "run_id": "run2c",
+      "model": "Claude Opus 5.5",
+      "notes": "run2 after 2 feedback messages (KeyError, then SyntaxError at PREDICATE; AI rewrote it as list([0]))",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm1 / run3",
+      "arm": "arm1",
+      "run_id": "run3",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; no attachments",
+      "status": "ok",
+      "id_field": "osm_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm2 / run1",
+      "arm": "arm2",
+      "run_id": "run1",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; packet 700-1300, urban margin 50 m; files referenced as 'sources'; no code shown",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 7,
+      "matched": 7,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 2,
+      "precision": 0.286,
+      "recall": 0.222,
+      "f1": 0.25,
+      "jaccard": 0.143,
+      "missed": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "207293911"
+      ],
+      "extra": [
+        "195567551",
+        "195567793",
+        "195567920",
+        "206278785",
+        "208063323"
+      ],
+      "mce_overlap": 2,
+      "violations": {
+        "area": 2,
+        "school": 0,
+        "highway": 2,
+        "river": 5,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [
+          "195567551",
+          "195567920"
+        ],
+        "school": [],
+        "highway": [
+          "195567551",
+          "208063323"
+        ],
+        "river": [
+          "195567551",
+          "195567793",
+          "195567920",
+          "206278785",
+          "208063323"
+        ],
+        "urban": []
+      },
+      "ids": [
+        "195567551",
+        "195567793",
+        "195567920",
+        "201083998",
+        "204667822",
+        "206278785",
+        "208063323"
+      ],
+      "estimate_errors": {
+        "area_sqm": {
+          "n": 7,
+          "mean_abs_error": 111.0,
+          "max_abs_error": 251.6
+        },
+        "dist_school_m": {
+          "n": 7,
+          "mean_abs_error": 21.8,
+          "max_abs_error": 43.7
+        },
+        "dist_highway_m": {
+          "n": 7,
+          "mean_abs_error": 192.6,
+          "max_abs_error": 523.6
+        },
+        "dist_river_m": {
+          "n": 7,
+          "mean_abs_error": 353.6,
+          "max_abs_error": 615.6
+        }
+      }
+    },
+    {
+      "label": "arm2 / run2",
+      "arm": "arm2",
+      "run_id": "run2",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; packet 700-1300; fresh re-run after paste mix-up",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 8,
+      "matched": 8,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 2,
+      "precision": 0.25,
+      "recall": 0.222,
+      "f1": 0.235,
+      "jaccard": 0.133,
+      "missed": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998"
+      ],
+      "extra": [
+        "194655560",
+        "194741453",
+        "195567793",
+        "197353779",
+        "206278785",
+        "207186712"
+      ],
+      "mce_overlap": 3,
+      "violations": {
+        "area": 3,
+        "school": 0,
+        "highway": 0,
+        "river": 5,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [
+          "194655560",
+          "194741453",
+          "197353779"
+        ],
+        "school": [],
+        "highway": [],
+        "river": [
+          "194655560",
+          "194741453",
+          "195567793",
+          "206278785",
+          "207186712"
+        ],
+        "urban": []
+      },
+      "ids": [
+        "194655560",
+        "194741453",
+        "195567793",
+        "197353779",
+        "204667822",
+        "206278785",
+        "207186712",
+        "207293911"
+      ],
+      "estimate_errors": {
+        "area_sqm": {
+          "n": 8,
+          "mean_abs_error": 142.8,
+          "max_abs_error": 236.7
+        },
+        "dist_school_m": {
+          "n": 8,
+          "mean_abs_error": 75.2,
+          "max_abs_error": 147.2
+        },
+        "dist_highway_m": {
+          "n": 8,
+          "mean_abs_error": 137.8,
+          "max_abs_error": 443.6
+        },
+        "dist_river_m": {
+          "n": 8,
+          "mean_abs_error": 259.2,
+          "max_abs_error": 495.9
+        }
+      }
+    },
+    {
+      "label": "arm2 / run3",
+      "arm": "arm2",
+      "run_id": "run3",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; packet 700-1300, urban margin 50 m",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 3,
+      "matched": 3,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 2,
+      "precision": 0.667,
+      "recall": 0.222,
+      "f1": 0.333,
+      "jaccard": 0.2,
+      "missed": [
+        "194740312",
+        "194902376",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ],
+      "extra": [
+        "195861502"
+      ],
+      "mce_overlap": 0,
+      "violations": {
+        "area": 0,
+        "school": 1,
+        "highway": 0,
+        "river": 1,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [
+          "195861502"
+        ],
+        "highway": [],
+        "river": [
+          "195861502"
+        ],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "195204798",
+        "195861502"
+      ],
+      "estimate_errors": {
+        "area_sqm": {
+          "n": 3,
+          "mean_abs_error": 54.1,
+          "max_abs_error": 104.3
+        },
+        "dist_school_m": {
+          "n": 3,
+          "mean_abs_error": 250.2,
+          "max_abs_error": 253.4
+        },
+        "dist_highway_m": {
+          "n": 3,
+          "mean_abs_error": 15.7,
+          "max_abs_error": 36.2
+        },
+        "dist_river_m": {
+          "n": 3,
+          "mean_abs_error": 109.0,
+          "max_abs_error": 193.9
+        }
+      }
+    },
+    {
+      "label": "arm3 / run4",
+      "arm": "arm3",
+      "run_id": "run4",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; verified fresh chat 27 Nov",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run5",
+      "arm": "arm3",
+      "run_id": "run5",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; verified fresh chat 27 Nov",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run6",
+      "arm": "arm3",
+      "run_id": "run6",
+      "model": "Claude Opus 5.5",
+      "notes": "incognito; verified fresh chat 27 Nov",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_cv2_1",
+      "arm": "arm3",
+      "run_id": "run_cv2_1",
+      "model": "Claude Opus 5.5",
+      "notes": "prompt v2; incognito; fresh chat",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_cv2_2",
+      "arm": "arm3",
+      "run_id": "run_cv2_2",
+      "model": "Claude Opus 5.5",
+      "notes": "prompt v2; incognito; fresh chat",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_cv2_3",
+      "arm": "arm3",
+      "run_id": "run_cv2_3",
+      "model": "Claude Opus 5.5",
+      "notes": "prompt v2; incognito; fresh chat",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_g4_1",
+      "arm": "arm3",
+      "run_id": "run_g4_1",
+      "model": "Ollama gemma4:latest",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_g4_2",
+      "arm": "arm3",
+      "run_id": "run_g4_2",
+      "model": "Ollama gemma4:latest",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_g4_3",
+      "arm": "arm3",
+      "run_id": "run_g4_3",
+      "model": "Ollama gemma4:latest",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_g4v2_1",
+      "arm": "arm3",
+      "run_id": "run_g4v2_1",
+      "model": "Ollama gemma4:latest",
+      "notes": "prompt v2; local CPU; fresh ollama run",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_g4v2_2",
+      "arm": "arm3",
+      "run_id": "run_g4v2_2",
+      "model": "Ollama gemma4:latest",
+      "notes": "prompt v2; local CPU; fresh ollama run",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_g4v2_3",
+      "arm": "arm3",
+      "run_id": "run_g4v2_3",
+      "model": "Ollama gemma4:latest",
+      "notes": "prompt v2; local CPU; fresh ollama run",
+      "status": "ok",
+      "id_field": "source_id",
+      "selected": 9,
+      "matched": 9,
+      "unknown": 0,
+      "unknown_ids": [],
+      "valid": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "missed": [],
+      "extra": [],
+      "mce_overlap": 6,
+      "violations": {
+        "area": 0,
+        "school": 0,
+        "highway": 0,
+        "river": 0,
+        "urban": 0
+      },
+      "violation_ids": {
+        "area": [],
+        "school": [],
+        "highway": [],
+        "river": [],
+        "urban": []
+      },
+      "ids": [
+        "190726002",
+        "194740312",
+        "194902376",
+        "195204798",
+        "197350933",
+        "198034623",
+        "201083998",
+        "204667822",
+        "207293911"
+      ]
+    },
+    {
+      "label": "arm3 / run_l1",
+      "arm": "arm3",
+      "run_id": "run_l1",
+      "model": "Ollama qwen2.5-coder:3b",
+      "notes": "local; fresh ollama run; default settings",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_l2",
+      "arm": "arm3",
+      "run_id": "run_l2",
+      "model": "Ollama qwen2.5-coder:3b",
+      "notes": "local; fresh ollama run; default settings",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_l3",
+      "arm": "arm3",
+      "run_id": "run_l3",
+      "model": "Ollama qwen2.5-coder:3b",
+      "notes": "local; fresh ollama run; default settings",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_q4_1",
+      "arm": "arm3",
+      "run_id": "run_q4_1",
+      "model": "Ollama qwen3.5:4b",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_q4_2",
+      "arm": "arm3",
+      "run_id": "run_q4_2",
+      "model": "Ollama qwen3.5:4b",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    },
+    {
+      "label": "arm3 / run_q4_3",
+      "arm": "arm3",
+      "run_id": "run_q4_3",
+      "model": "Ollama qwen3.5:4b",
+      "notes": "local CPU; 23 GB RAM; fresh ollama run",
+      "status": "no result",
+      "selected": 0
+    }
+  ],
+  "consistency": {
+    "arm1": {
+      "runs": 2,
+      "mean_pairwise_jaccard": 1.0,
+      "selected_in_every_run": 9
+    },
+    "arm2": {
+      "runs": 3,
+      "mean_pairwise_jaccard": 0.083,
+      "selected_in_every_run": 0
+    },
+    "arm3": {
+      "runs": 9,
+      "mean_pairwise_jaccard": 1.0,
+      "selected_in_every_run": 9
+    }
+  }
+}

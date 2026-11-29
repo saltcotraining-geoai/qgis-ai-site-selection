@@ -1,0 +1,39 @@
+{
+  "arm": "arm1",
+  "run_id": "run2",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; no attachments; re-recorded after a run-ID mix-up",
+  "created_utc": "2026-11-14T14:19:14+00:00",
+  "script_sha256": "0cba8a020a17c28c",
+  "audit": {
+    "reprojects": true,
+    "epsg_codes": [
+      "32734",
+      "4326"
+    ],
+    "metric_crs_used": true,
+    "area_method": "$area (ellipsoidal, project setting dependent)",
+    "uses_buffer": false,
+    "uses_distance": false,
+    "predicates": [
+      "0"
+    ],
+    "fixes_geometries": false,
+    "highway_classes": [
+      "motorway",
+      "motorway_link",
+      "primary",
+      "primary_link",
+      "trunk",
+      "trunk_link"
+    ],
+    "risky": [],
+    "warnings": [
+      "$area depends on the ellipsoid setting; results can differ slightly from planar area."
+    ]
+  },
+  "exit_code": -11,
+  "seconds": 6.6,
+  "produced_result": false,
+  "finished_utc": "2026-11-14T14:19:30+00:00"
+}

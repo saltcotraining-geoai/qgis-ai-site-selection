@@ -1,0 +1,8 @@
+Application path not initialized
+Step 1: Loading input GeoPackage layers (EPSG:32734)...
+Criterion 1 (area 800–1200 m²): 27 buildings remaining (from 4708 total).
+Criterion 2 (within 1000 m of a school): 21 buildings remaining.
+Criterion 3 (> 100 m from main highway): 20 buildings remaining.
+Criterion 4 (> 300 m from a river/waterway): 9 buildings remaining.
+Criterion 5 (in mapped urban area): 9 buildings remaining.
+Step 6: Wrote 9 selected building polygons to experiment/runs/arm1/run3/arm1_result.geojson (EPSG:4326).

@@ -1,0 +1,13 @@
+{
+  "arm": "arm2",
+  "run_id": "run1",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; packet 700-1300, urban margin 50 m; files referenced as 'sources'; no code shown",
+  "created_utc": "2026-11-13T13:37:04+00:00",
+  "response_sha256": "8fde4bb741fd330c",
+  "selected_by_ai": 7,
+  "matched": 7,
+  "unknown_ids": [],
+  "method_notes": "At latitude -34.03 degrees, local equirectangular conversion factors were derived using 1 degree latitude = 110,922 m and 1 degree longitude = 111,319 * cos(-34.03 deg) = 92,265 m. Each of the 40 candidate footprints in buildings_candidates.geojson (source 7) was evaluated against all 5 criteria: (1) polygon area via coordinate shoelace/dimension approximation to verify 800-1200 sqm; (2) minimum edge-to-edge Euclidean distance to the 4 school polygons in schools.geojson (source 3); (3) minimum distance to all 67 trunk/trunk_link/primary segments in roads.geojson (source 4); (4) minimum distance to all 5 river polylines in rivers.geojson (source 5), notably eliminating central-town candidates within 300m of Koornlands River (osm_id 47884047) and southern/eastern candidates near Keurbooms River or outside urban polygons; and (5) point-in-polygon/overlap verification against the MultiPolygon urban boundary in urban.geojson (source 2).",
+  "confidence": "medium, because manual coordinate geometry estimation without code or GIS software introduces slight rounding uncertainty (~15-30 m on distances and ~50-80 sqm on complex polygon areas), particularly for candidates near the 800/1200 sqm area bounds or the 300 m Koornlands River buffer."
+}

@@ -1,0 +1,4 @@
+  File "experiment/runs/arm1/run2b/ai_script.py", line 183
+    "PREDICATE":,  # 0 = intersects (includes within, overlaps, touches)
+               ^
+SyntaxError: expression expected after dictionary key and ':'

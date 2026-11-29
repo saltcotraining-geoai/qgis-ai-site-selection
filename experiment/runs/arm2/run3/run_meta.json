@@ -1,0 +1,13 @@
+{
+  "arm": "arm2",
+  "run_id": "run3",
+  "model": "Claude Opus 5.5",
+  "notes": "incognito; packet 700-1300, urban margin 50 m",
+  "created_utc": "2026-11-14T13:47:26+00:00",
+  "response_sha256": "7c3672ab2defa69a",
+  "selected_by_ai": 3,
+  "matched": 3,
+  "unknown_ids": [],
+  "method_notes": "At latitude -34.02 degrees in Swellendam, 1 degree of latitude is approximately 111,000 m and 1 degree of longitude is approximately 92,300 m (111,320 * cos(-34.02 deg)). Coordinates were converted to local metric offsets to compute polygon footprint areas via shoelace/bounding-box geometry and edge-to-edge Euclidean distances against schools, trunk/primary highways, waterways, and the urban multipolygon.",
+  "confidence": "medium, because manual coordinate-to-metre conversions and shoelace area approximations on multi-vertex polygons without GIS software carry a ~5-10% margin of error near threshold boundaries."
+}

@@ -1,6 +1,6 @@
 # Automated Site Selection with QGIS and PyQGIS: Boolean Screening and Multi-Criteria Evaluation
 
-**Version 2.0.0.** A site-selection workflow in QGIS, automated with PyQGIS. By [SALTCO Training](https://saltco.org) · [YouTube @saltcoTraining](https://www.youtube.com/@saltcoTraining).
+**Version 3.0.0.** A site-selection workflow in QGIS, automated with PyQGIS. By [SALTCO Training](https://saltco.org) · [YouTube @saltcoTraining](https://www.youtube.com/@saltcoTraining).
 
 The question: *which existing buildings could host a new community facility?* A building is suitable only if it passes **every** rule (Boolean screening):
 
@@ -14,11 +14,13 @@ The same steps you do by hand in QGIS run here in one command, and every interme
 
 **New in v2.0: multi-criteria evaluation (MCE).** Same data, same rules, but a more nuanced decision: true limits stay yes/no **constraints**, preferences become weighted 0–1 **factors** (AHP weights), with a **sensitivity check** and a **side-by-side comparison** with the Boolean result. See *Phase 2b* below.
 
-🎬 **Video walkthrough:** [QGIS + AI: Automated Site Selection (Full Demo)](https://youtu.be/khPESqTPLMU) (recorded with the earlier scripts; see *Changes since the video*).
+**New in v3.0: Can AI do the GIS?** The same analysis done three ways with AI (AI writes the code, AI estimates from coordinates, AI writes the settings and this engine measures), each run scored against this workflow's criteria matrix, in the cloud and with offline models. See *v3.0: the AI experiment* below and [`experiment/`](experiment/README.md).
+
+🎬 **Videos:** [v1: Full Demo](https://youtu.be/khPESqTPLMU) (recorded with the earlier scripts; see *Changes since the video*) · [v2: Boolean vs MCE](https://youtu.be/OkVrB1ngHrk) · [blog: Boolean vs MCE](https://saltco.org/blog-site-selection-v2-boolean-vs-weighted.html) · [playlist](https://www.youtube.com/playlist?list=PLEPRGPyDxn00)
 
 Dataset: QGIS Training Manual exercise data (Swellendam, South Africa) · © OpenStreetMap contributors (ODbL).
 
-**Tested on:** QGIS 3.40.6 LTR, Debian/Ubuntu Linux, Python 3.13. Windows (OSGeo4W) and macOS commands are listed below but haven't been tested yet.
+**Tested on:** QGIS 3.40.6 LTR and 3.44.16, Debian/Ubuntu Linux, Python 3.13. Windows (OSGeo4W) and macOS commands are listed below but haven't been tested yet.
 
 ---
 
@@ -55,6 +57,8 @@ The full list of fixes is at the end of this file.
 | `phase3_showcase.py` | no | Dashboard: Boolean and MCE results side by side: map + sortable, filterable tables + CSV/GeoJSON export |
 | `compare_outputs.py` | no | Compare your manual QGIS result with the script's result |
 | `demo.py` | yes | Runs Phase 0 → 1 → 2 → 2b → 3 in one command, stops on errors, checks the output |
+| `whatif.py` | no | **What-if preview:** edit a number in `config.json`, see in seconds which sites would be added or dropped (from the last run's measurements) |
+| `experiment/` | partly | **v3.0: the AI experiment.** Prompts, every AI reply, the runners, the scoring script and the report. See [`experiment/README.md`](experiment/README.md). |
 
 Expected input layout:
 
@@ -299,6 +303,41 @@ GUI equivalent: Field Calculator `distance` to the nearest restaurant → 0–1 
 - Each run writes over the previous outputs, which is why you save the baseline first. To go back, set `enabled` to `false` again and re-run.
 - If you widen any factor beyond 1,500 m (for example the restaurant `zero_at_m`), the 1,600 m edge buffer is no longer large enough. Phase 0 will warn you. Raise `study_area.reference_buffer_m` to the new distance + 100 m and re-run Phase 0 first.
 
+### What-if preview: change a number, see the effect in seconds
+
+`whatif.py` answers *"what happens if I change this distance?"* without QGIS. Phase 2 already measured every rule for every building (`criteria_matrix.csv`), so the script re-applies the Boolean rules and the MCE to those measurements, once with the settings of your **last run** and once with `config.json` **now**, and shows the difference.
+
+```bash
+# 1. edit a number in config.json, e.g. criteria.river_exclusion_m: 300 -> 200
+python3 whatif.py
+```
+
+```
+BOOLEAN SCREENING (Phase 2)
+  D river              9     13  ▲
+  => suitable sites: 9 -> 13   (+4 new, -0 removed)
+     +    194655366  school 407 m · highway 809 m · river 270 m   (last run: river 270 m ≤ 300 m)
+     ...
+BOOLEAN vs MCE   both / MCE only / Boolean only:  6 / 3 / 3  ->  9 / 4 / 4
+```
+
+- It lists **which buildings are new, which dropped out, and why**, for both methods, plus the new weights, CR and stability.
+- It's a **preview**. Confirm with a real run; the script prints the command. After the real run, `whatif.py` compares against that run.
+- Changes that need **new measurements** are detected and sent to a full run: other data, `main_highway_classes`, `river_classes`, the study area or CRS, the optional water/restaurant criteria, or a distance beyond the edge buffer.
+- Use `--config my_town.json` for another config, `--all` to list every changed building.
+
+### Use it for your own town
+
+The workflow is not tied to Swellendam. To run it on your own data:
+
+1. Put your GeoPackages in `dataset/`: buildings, schools, roads, rivers, urban (any CRS; Phase 0 reprojects them to the local UTM zone). If your files or layers are named differently, map them under `layers` in `config.json`.
+2. Check the attribute names under `fields` (for OSM data: `highway`, `waterway`, `building:levels`).
+3. Set your rules under `criteria` (Boolean) and `mce` (constraints, factors, AHP judgements).
+4. Optional: your own study-area polygon (`study_area.source: "file"`), or a fixed CRS (`analysis.analysis_crs`).
+5. Run `python3 demo.py`, then experiment with `whatif.py`.
+
+Keep one config per place: `cp config.json my_town.json`, edit it, and pass `--config my_town.json` to `demo.py` and `whatif.py`.
+
 ### Population
 
 - `pop_estimate` = footprint area ÷ 30, a simple rule of thumb (30 m² per person).
@@ -369,9 +408,19 @@ The comparison is itself a lesson: each difference points to a decision that was
 
 ---
 
-## Coming next: v2.1 (for experienced analysts)
+## v3.0: the AI experiment
 
-**Can AI do the GIS?** The same analysis, done three ways with an AI model, each scored against this workflow's criteria matrix. A separate release, video and blog post on [saltco.org](https://saltco.org/blog.html).
+**Can AI do the GIS?** The same five rules and the same data, done three ways with AI. Every building each AI picked is checked against this workflow's criteria matrix (the answer key: 9 of 4,708 buildings).
+
+| Approach | What the AI does | Result |
+|---|---|---|
+| 1. AI writes code | Writes a PyQGIS script; we run it unedited | 2 of 3 runs found the right 9 sites; one crashed on a Processing output that doesn't exist |
+| 2. AI estimates | Reads the coordinates and picks sites, with no GIS | 2 valid sites per run (22 % of the real sites); distances off by up to 616 m |
+| 3. AI writes settings, GIS measures | Turns the brief into `config.json` settings; a validator checks them; this engine measures | 9 of 9 in every validated run, with Claude Opus 5.5 in the cloud and with gemma4 offline on an 8-core laptop with no GPU (prompt v2) |
+
+**The lesson:** let AI translate the brief, let code check it, let GIS do the measuring. Small offline models copied a placeholder in the settings template; one clearer line in the prompt (v2) fixed gemma4, and the validator stopped every bad run.
+
+Try it with your own model: paste `experiment/runs/prompts_filled/arm3_config.md` (after `python3 experiment/prepare_experiment.py`) into any AI, save the reply and run `experiment/run_arm3.py`, then `experiment/evaluate.py`. Steps, prompt versions, limits and the full results: [`experiment/README.md`](experiment/README.md) and [`experiment/experiment_report.md`](experiment/experiment_report.md).
 
 ## Data and licence
 

@@ -1,0 +1,40 @@
+Application path not initialized
+Step 0: Loading input layers...
+  Initial buildings count: 4708
+Step 1: Filtering buildings with footprint area between 800 and 1200 m²...
+  Buildings remaining after Step 1 (area 800–1200 m²): 27
+Step 2: Filtering buildings within 1000 m of a school...
+  Buildings remaining after Step 2 (<= 1000 m from school): 21
+Step 3: Filtering buildings more than 100 m from a main highway...
+Traceback (most recent call last):
+  File "experiment/runs/arm1/run2c/ai_script.py", line 246, in <module>
+    main()
+    ~~~~^^
+  File "experiment/runs/arm1/run2c/ai_script.py", line 158, in main
+    step3 = extract_beyond_distance(step2, main_highways, 100.0, feedback)
+  File "experiment/runs/arm1/run2c/ai_script.py", line 51, in extract_beyond_distance
+    working = run_alg(
+        "native:savefeatures",
+        {"INPUT": input_layer, "OUTPUT": "memory:"},
+        feedback,
+    )
+  File "experiment/runs/arm1/run2c/ai_script.py", line 37, in run_alg
+    result = processing.run(alg_id, params, feedback=feedback)
+  File "/usr/share/qgis/python/plugins/processing/tools/general.py", line 106, in run
+    return Processing.runAlgorithm(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        algOrName, parameters, onFinish, feedback, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/share/qgis/python/plugins/processing/core/Processing.py", line 214, in runAlgorithm
+    ret, results = execute(
+                   ~~~~~~~^
+        alg, parameters, context, feedback, catch_exceptions=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/share/qgis/python/plugins/processing/gui/AlgorithmExecutor.py", line 74, in execute
+    results, ok = alg.run(parameters, context, feedback, {}, False)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_core.QgsProcessingException: Could not create layer memory:: OGR driver for '' not found (OGR error: )

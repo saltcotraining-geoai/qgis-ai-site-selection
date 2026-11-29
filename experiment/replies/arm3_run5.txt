@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "trunk",
+      "trunk_link",
+      "primary"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "analysis": {
+    "analysis_crs": "EPSG:32734"
+  },
+  "fields": {
+    "highway": "highway",
+    "waterway": "waterway"
+  },
+  "assumptions": [
+    "Filtered main_highway_classes to only 'trunk', 'trunk_link', and 'primary' because 'motorway', 'motorway_link', and 'primary_link' do not exist in roads.highway.",
+    "Set river_classes to [] to include every waterway as requested; the only present value in rivers.waterway is 'river'.",
+    "Set urban_relation to 'intersects' because touching or overlapping the mapped urban area counts.",
+    "Used EPSG:32734 for analysis_crs since all input layers already use this projected coordinate system in metres.",
+    "Did not filter buildings by existing 'building' or 'amenity' values as the request asks for existing building footprints without excluding current uses."
+  ]
+}
+

@@ -1,0 +1,19 @@
+{
+  "arm": "arm3",
+  "run_id": "run_g4v2_2",
+  "model": "Ollama gemma4:latest",
+  "notes": "prompt v2; local CPU; fresh ollama run",
+  "created_utc": "2026-11-28T18:36:12+00:00",
+  "response_sha256": "e93d56c78edb4237",
+  "validation_errors": [],
+  "validation_warnings": [
+    "highway classes not in the roads layer (harmless, match nothing): ['motorway', 'motorway_link', 'primary_link']"
+  ],
+  "config_diff": {},
+  "assumptions": [
+    "The analysis should use the geometry from the 'buildings' layer as the source for all distance measurements (measured from the edge of the footprint).",
+    "The term 'any waterway' for rivers translates to considering all geometries in the 'rivers' layer, regardless of their specific 'waterway' attribute value."
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T18:36:23+00:00"
+}

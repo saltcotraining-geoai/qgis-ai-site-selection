@@ -1,0 +1,30 @@
+{
+  "selected": [
+    {
+      "osm_id": "190726002",
+      "area_sqm": 980,
+      "dist_school_m": 680,
+      "dist_highway_m": 580,
+      "dist_river_m": 440,
+      "reason": "Drostdy complex (~980 sqm) lies inside urban polygon, ~680 m northeast of Swellendam Primary, ~580 m north of trunk road, and ~440 m east of Koornlands River."
+    },
+    {
+      "osm_id": "195204798",
+      "area_sqm": 920,
+      "dist_school_m": 610,
+      "dist_highway_m": 510,
+      "dist_river_m": 400,
+      "reason": "Aan de Drostdy (~920 sqm) lies inside urban polygon, ~610 m northeast of Swellendam Primary, ~510 m north of trunk road, and ~400 m east of Koornlands River."
+    },
+    {
+      "osm_id": "195861502",
+      "area_sqm": 960,
+      "dist_school_m": 780,
+      "dist_highway_m": 760,
+      "dist_river_m": 340,
+      "reason": "Building footprint (~960 sqm) lies inside urban polygon, ~780 m northeast of Swellendam Primary, ~760 m north of trunk road, and ~340 m east of Koornlands River."
+    }
+  ],
+  "method_notes": "At latitude -34.02 degrees in Swellendam, 1 degree of latitude is approximately 111,000 m and 1 degree of longitude is approximately 92,300 m (111,320 * cos(-34.02 deg)). Coordinates were converted to local metric offsets to compute polygon footprint areas via shoelace/bounding-box geometry and edge-to-edge Euclidean distances against schools, trunk/primary highways, waterways, and the urban multipolygon.",
+  "confidence": "medium, because manual coordinate-to-metre conversions and shoelace area approximations on multi-vertex polygons without GIS software carry a ~5-10% margin of error near threshold boundaries."
+}
